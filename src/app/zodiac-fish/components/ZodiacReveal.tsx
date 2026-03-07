@@ -175,32 +175,60 @@ export default function ZodiacReveal() {
 
       {showPayment && (
         <div className="fixed inset-0 z-[600] flex items-center justify-center p-4 bg-[#05070a]/95 backdrop-blur-xl animate-in fade-in duration-500">
-          <div className="relative w-full max-w-lg bg-[#0a0c10] border border-[#BF953F]/30 p-8 md:p-12 rounded-3xl shadow-[0_0_100px_-20px_rgba(191,149,63,0.2)]">
+          <div className="relative w-full max-w-lg bg-[#0a0c10] border border-[#BF953F]/30 p-8 md:p-12 rounded-3xl shadow-[0_0_100px_-20px_rgba(191,149,63,0.2)] max-h-[90vh] overflow-y-auto">
             <button onClick={() => setShowPayment(false)} className="absolute top-6 right-6 text-white/20 hover:text-[#BF953F] transition-colors p-2 text-2xl font-light">✕</button>
+
             <div className="text-center space-y-8">
               <header className="space-y-2">
                 <p className="text-[#BF953F] text-[10px] uppercase tracking-[0.6em] font-bold">Ownership Ritual</p>
                 <h3 className="text-3xl font-black italic tracking-tighter uppercase">Claim Your {result?.betta.split(' ')[0]}</h3>
               </header>
+
+              {/* 📱 MOBILE ONLY: Direct UPI Button */}
+              <div className="space-y-4">
+                <a
+                  href={`upi://pay?pa=9087612000@ybl&pn=RasiHorn&am=1499&cu=INR&tn=Guardian%20${result?.betta}`}
+                  className="flex items-center justify-center gap-4 w-full py-5 bg-[#BF953F] text-black font-black uppercase tracking-[0.2em] text-xs rounded-xl hover:bg-white transition-all shadow-[0_10px_30px_-10px_rgba(191,149,63,0.5)]"
+                >
+                  <span className="text-xl">📱</span>
+                  Pay using UPI App
+                </a>
+                <p className="text-[9px] text-white/40 uppercase tracking-[0.2em]">Google Pay, PhonePe, Paytm, etc.</p>
+              </div>
+
+              <div className="flex items-center gap-4 py-2">
+                <div className="h-px flex-1 bg-white/10" />
+                <span className="text-[10px] text-white/20 uppercase font-black">OR SCAN QR</span>
+                <div className="h-px flex-1 bg-white/10" />
+              </div>
+
+              {/* 💻 DESKTOP/FALLBACK: QR Code */}
               <div className="relative inline-block group">
                 <div className="relative bg-white p-4 rounded-2xl shadow-2xl">
-                  <Image src={qrCode} alt="Payment QR Code" width={240} height={240} className="rounded-lg" />
+                  <Image src={qrCode} alt="Payment QR Code" width={200} height={200} className="rounded-lg" />
                   <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-[#BF953F] -translate-x-2 -translate-y-2" />
                   <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-[#BF953F] translate-x-2 translate-y-2" />
                 </div>
               </div>
+
               <div className="space-y-6">
                 <div className="space-y-1">
                   <p className="text-[10px] uppercase tracking-[0.4em] text-white/30">Total Value</p>
                   <p className="text-5xl font-sans font-bold text-white tracking-tighter">₹1,499</p>
                 </div>
-                <div className="bg-white/[0.03] border border-white/5 p-6 rounded-2xl space-y-4">
+
+                <div className="bg-white/[0.03] border border-white/5 p-6 rounded-2xl space-y-4 text-left">
                   <p className="text-[11px] text-white/60 leading-relaxed font-sans">
-                    Scan to complete the ritual. Once paid, send the <span className="text-[#BF953F] font-bold uppercase tracking-widest">Screenshot</span> to our logistics team to initiate delivery of your {result?.betta}.
+                    1. Click the button or scan the QR.<br />
+                    2. Complete payment of ₹1,499.<br />
+                    3. Share the <span className="text-[#BF953F] font-bold">Screenshot</span> on WhatsApp.
                   </p>
-                  <a href={`https://wa.me/919087612000?text=I%20have%20completed%20the%20payment%20for%20my%20${result?.betta}%20Guardian.`} target="_blank" className="inline-flex items-center gap-3 text-[#BF953F] hover:text-white transition-colors text-[10px] uppercase tracking-[0.3em] font-bold">
-                    <span>Verify on WhatsApp</span><span className="text-lg">→</span>
-                  </a>
+
+                  <div className="pt-2">
+                    <a href={`https://wa.me/919087612000?text=I%20have%20completed%20the%20payment%20for%20my%20${result?.betta}%20Guardian.`} target="_blank" className="flex items-center justify-center gap-3 w-full py-4 border border-[#BF953F]/30 text-[#BF953F] hover:text-white hover:border-[#BF953F] transition-all text-[10px] uppercase tracking-[0.3em] font-bold rounded-lg">
+                      <span>Confirm on WhatsApp</span><span className="text-lg">→</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
