@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import "../styles/tailwind.css";
 
 export const metadata: Metadata = {
-  title: 'Betta Boss | Zodiac Oracle',
-  description: 'Discover the Boss fish written in your Rasi and Nakshatra.',
+  title: 'Rasi Horn | Zodiac Oracle',
+  description: 'Discover your zodiac-matched guardian fish. Rasi Horn blends astrology and aquatics.',
   icons: {
     icon: [
-      { url: '/img/logo_removebg-preview.png', type: 'image/png' }
+      { url: '/img/Betta Boss Logo PNG.png', type: 'image/png' },
     ],
+    apple: '/img/Betta Boss Logo PNG.png',
   },
 };
 

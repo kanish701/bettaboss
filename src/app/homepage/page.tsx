@@ -7,10 +7,10 @@ import TwoPathsSection from "./components/TwoPathsSection";
 import HowItWorksSection from "./components/HowItWorksSection";
 
 export const metadata: Metadata = {
-  title: "Betta Boss — Your Fish. Your Rasi. Your Boss.",
+  title: "Rasi Horn — Your Fish. Your Fortune.",
   description:
-    "Discover your zodiac-matched Boss fish. Betta Boss is a premium zodiac-powered fish selection experience. Find the Betta that mirrors your cosmic energy.",
-  keywords: ["betta fish", "zodiac fish", "rasi fish", "premium betta", "aquarium", "India"],
+    "Discover your zodiac-matched. Rasi horn is a premium zodiac-powered fish selection experience. Find the betta that mirrors your cosmic energy.",
+  keywords: ["betta fish", "zodiac fish", "rasi fish", "premium betta", "aquarium", "India","Fish tank", "aquarium", "fishtank", "fish aquarium","Ripley's aquarium", "sealife aquarium", "aquarium camden"],
 };
 
 export default function Homepage() {

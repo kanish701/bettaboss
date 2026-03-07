@@ -4,10 +4,10 @@ import Footer from "@/components/Footer";
 import AboutContent from "./components/AboutContent";
 
 export const metadata: Metadata = {
-    title: "About Us — Betta Boss",
+    title: "About Us — Rasi Horn",
     description:
-        "Learn the story behind Betta Boss — a premium zodiac-powered betta fish curation experience rooted in Vedic tradition and aquatic artistry, hand-crafted in Coimbatore, India.",
-    keywords: ["about betta boss", "betta fish india", "zodiac fish", "premium aquarium"],
+        "Learn the story behind rasi horn — a premium zodiac-powered betta fish curation experience rooted in Vedic tradition and aquatic artistry, hand-crafted in Coimbatore, India.",
+    keywords: ["about rasi horn", "betta fish india", "zodiac fish", "premium aquarium"],
 };
 
 export default function AboutPage() {

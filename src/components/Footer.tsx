@@ -7,7 +7,7 @@ import headerlogo from "../../public/img/Betta Boss Logo PNG.png";
 const footerLinks = [
   { href: "/homepage", label: "Heritage" },
   // { href: "/betta-fish", label: "The Vault" },
-  { href: "/zodiac-fish", label: "Zodiac Oracle" },
+  { href: "/zodiac-fish", label: "Zodiac" },
   { href: "/about", label: "About" },
 ];
 

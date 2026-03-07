@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import BettaFishGrid from "./components/BettaFishGrid";
 
 export const metadata: Metadata = {
-  title: "Betta Fish Collection — ₹499 Fixed Price | Betta Boss",
+  title: "Rasi Horn Collection — Fixed Price | Rasi Horn",
   description:
     "Explore six legendary Betta fish varieties, each matched to a zodiac personality. Veiltail, Crowntail, Halfmoon, Double Tail, Plakat, Elephant Ear — all at ₹499.",
   keywords: [

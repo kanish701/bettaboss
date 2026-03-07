@@ -164,7 +164,7 @@ export default function ZodiacReveal() {
 
                 <div className="pt-8 border-t border-white/10 flex items-center justify-between gap-4">
                   <button onClick={() => setShowPayment(true)} className="px-8 py-6 bg-[#BF953F] text-black hover:bg-white transition-all flex-1 text-center shadow-[0_0_30px_rgba(191,149,63,0.3)]">
-                    <span className="text-[10px] uppercase font-black tracking-[0.3em]">Claim Boss Essence — ₹1,499</span>
+                    <span className="text-[10px] uppercase font-black tracking-[0.3em]">Complete your Purchase — ₹1,499</span>
                   </button>
                 </div>
               </div>
@@ -272,6 +272,7 @@ function CustomDropdown({ label, step, value, onChange, options, placeholder, di
               ? "border-[#BF953F]/60 bg-[#BF953F]/[0.04]"
               : "border-white/[0.08] bg-white/[0.02] hover:border-[#BF953F]/30 hover:bg-white/[0.03]"
           }`}
+        suppressHydrationWarning
       >
         {/* Step */}
         <span className={`text-3xl font-black font-serif italic transition-colors duration-500 shrink-0 select-none ${open || hasValue ? "text-[#BF953F]/50" : "text-white/5 group-hover:text-[#BF953F]/20"
