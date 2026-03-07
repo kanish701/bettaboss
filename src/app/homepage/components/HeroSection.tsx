@@ -84,7 +84,7 @@ export default function AsymmetricHero() {
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6 lg:gap-7">
           <Link href="/zodiac-fish" className="w-full sm:w-auto">
             <button className="relative w-full sm:min-w-[260px] py-5 lg:py-6 rounded-sm bg-[#BF953F] hover:bg-white text-black font-black uppercase tracking-[0.4em] text-[10px] transition-all duration-500 shadow-[0_15px_40px_-10px_rgba(191,149,63,0.3)]">
-              Discover My Fortune
+              Buy My Fortune
               <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </button>
           </Link>
