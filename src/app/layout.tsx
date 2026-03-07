@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "../styles/tailwind.css";
+import Preloader from "@/components/Preloader";
+import MobileHeader from "@/components/MobileHeader";
 
 export const metadata: Metadata = {
   title: 'Rasi Horn | Zodiac Oracle',
@@ -19,7 +21,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <Preloader />
+        <MobileHeader />
+        {children}
+      </body>
     </html>
   );
 }

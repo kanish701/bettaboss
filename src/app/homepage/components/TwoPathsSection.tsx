@@ -91,7 +91,7 @@ export default function TwoPathsSection() {
             <div className="p-10 md:p-14 md:col-span-3 space-y-8">
               <div>
                 <h3 className="text-4xl font-serif italic font-bold text-white mb-4 tracking-tighter">
-                  The Zodiac Oracle
+                  The Zodiac Match
                 </h3>
                 <p className="text-base leading-relaxed text-white/50 font-sans italic">
                   Align your aquatic sanctuary with the stars. By analyzing your birth alignment, 
@@ -113,7 +113,7 @@ export default function TwoPathsSection() {
                       color: "#05070a"
                     }}
                   >
-                    Invoke The Oracle — ₹1499
+                    Invoke your Match
                   </button>
                 </Link>
                 <div className="text-center sm:text-right">
