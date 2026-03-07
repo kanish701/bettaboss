@@ -73,7 +73,7 @@ export default function AsymmetricHero() {
 
         {/* Ultra-luxury Header Scale */}
         <h1 className="text-white font-serif font-black tracking-tighter leading-[0.9] lg:leading-[0.85] uppercase" style={{ fontSize: "clamp(2.8rem, 8vw, 6rem)" }}>
-          The Oracle<br /> Revealed.
+          The Zodiac<br /> Revealed.
         </h1>
 
         <p className="max-w-md mx-auto lg:mx-0 text-white/50 text-xs lg:text-sm leading-relaxed font-sans italic animate-in fade-in duration-1000 delay-700">

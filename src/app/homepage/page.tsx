@@ -7,7 +7,7 @@ import TwoPathsSection from "./components/TwoPathsSection";
 import HowItWorksSection from "./components/HowItWorksSection";
 
 export const metadata: Metadata = {
-  title: "Rasi Horn — Your Fish. Your Fortune.",
+  title: "Rasi Horn | Your Fish. Your Fortune.",
   description:
     "Discover your zodiac-matched. Rasi horn is a premium zodiac-powered fish selection experience. Find the betta that mirrors your cosmic energy.",
   keywords: ["betta fish", "zodiac fish", "rasi fish", "premium betta", "aquarium", "India","Fish tank", "aquarium", "fishtank", "fish aquarium","Ripley's aquarium", "sealife aquarium", "aquarium camden"],

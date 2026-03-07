@@ -32,7 +32,7 @@ const zodiacData = [
   { rasi: "Dhanusu", nakshatras: ["Moolam", "Pooradam", "Uthiradam"], betta: "Orange Super", flowerhorn: "Super Red Flowerhorn", color: "#FFA500", img: dhanusu },
   { rasi: "Magaram", nakshatras: ["Uthiradam", "Thiruvonam", "Avittam"], betta: "Copper Super", flowerhorn: "Thai Silk Flowerhorn", color: "#B87333", img: magaram },
   { rasi: "Kumbam", nakshatras: ["Avittam", "Sathayam", "Poorattathi"], betta: "Turquoise Super", flowerhorn: "Blue Kamfa Flowerhorn", color: "#40E0D0", img: kumbam },
-  { rasi: "Meenam", nakshatras: ["Poorattathi", "Uthirattathi", "Revathi"], betta: "Galaxy Betta", flowerhorn: "ZZ Flowerhorn", color: "#4169E1", img: meenam },
+  { rasi: "Meenam", nakshatras: ["Poorattathi", "Uthirattathi", "Revathi"], betta: "Galaxy Super", flowerhorn: "ZZ Flowerhorn", color: "#4169E1", img: meenam },
 ];
 
 export default function ZodiacReveal() {
