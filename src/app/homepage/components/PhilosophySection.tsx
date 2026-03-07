@@ -1,121 +1,116 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function PhilosophySection() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          // If the section is in view, trigger the internal reveal
           if (entry.isIntersecting) {
-            entry.target.querySelectorAll(".reveal").forEach((el) => {
-              el.classList.add("revealed");
-            });
+            setIsVisible(true);
           }
         });
       },
-      { threshold: 0.15 }
+      { 
+        threshold: 0.1, // Trigger earlier for better UX
+        rootMargin: "0px 0px -50px 0px" // Trigger before it fully enters
+      }
     );
-    if (sectionRef?.current) observer?.observe(sectionRef?.current);
-    return () => observer?.disconnect();
+
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="relative py-28 px-6 overflow-hidden constellation-bg"
-      style={{ background: "linear-gradient(180deg, #0a0a0a 0%, #0d0d1a 50%, #0a0a0a 100%)" }}
+      className="relative py-32 px-6 overflow-hidden border-t border-white/5"
+      style={{ background: "#05070a" }}
     >
-      {/* Ambient glow left */}
-      <div
-        className="absolute left-0 top-1/2 -translate-y-1/2 w-96 h-96 rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%)" }}
-      />
-      {/* Ambient glow right */}
-      <div
-        className="absolute right-0 top-1/2 -translate-y-1/2 w-96 h-96 rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(232,119,34,0.04) 0%, transparent 70%)" }}
-      />
-      <div className="max-w-4xl mx-auto text-center relative z-10">
-        {/* Label */}
-        <div className="reveal flex items-center justify-center gap-4 mb-8">
-          <div className="gold-divider w-12" />
-          <span
-            className="text-xs uppercase tracking-[0.3em] font-semibold"
-            style={{ color: "rgba(201,168,76,0.7)" }}
-          >
-            The Betta Boss Philosophy
+      {/* 1. CELESTIAL AMBIENCE */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/2 left-[-10%] w-[500px] h-[500px] bg-[#BF953F]/5 blur-[120px] rounded-full opacity-50" />
+        <div className="absolute top-1/4 right-[-5%] w-[400px] h-[400px] bg-blue-900/10 blur-[100px] rounded-full opacity-30" />
+      </div>
+
+      <div className="max-w-6xl mx-auto text-center relative z-10">
+
+        {/* Label Architecture */}
+        <div className={`flex items-center justify-center gap-6 mb-12 transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+          <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#BF953F]" />
+          <span className="text-[10px] uppercase tracking-[0.8em] font-black text-[#BF953F]">
+            The Sovereign Creed
           </span>
-          <div className="gold-divider w-12" />
+          <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#BF953F]" />
         </div>
 
-        {/* Main quote */}
+        {/* Cinematic Quote */}
         <h2
-          className="font-fraunces font-light italic leading-tight mb-8 reveal reveal-delay-1"
-          style={{ fontSize: "clamp(1.8rem, 5vw, 3.5rem)", color: "#FFFFFF" }}
+          className={`font-serif font-black italic leading-[1.1] tracking-tighter mb-12 transition-all duration-1000 delay-300 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+          style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)", color: "#FFFFFF" }}
         >
-          "Some Bosses are not bought.
-          <br />
-          <span className="gradient-text-gold">They are written in your Rasi."</span>
+          "Some Bosses are not bought. <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-b from-[#FBF5E9] to-[#BF953F]">
+            They are written in your Rasi."
+          </span>
         </h2>
 
-        {/* Divider */}
-        <div className="gold-divider mb-8 reveal reveal-delay-2" />
-
-        {/* Body copy */}
+        {/* Philosophical Body */}
         <p
-          className="text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-16 reveal reveal-delay-3"
-          style={{ color: "rgba(245,245,245,0.55)" }}
+          className={`text-base md:text-xl leading-relaxed max-w-3xl mx-auto mb-24 font-sans italic transition-all duration-1000 delay-500 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+          style={{ color: "rgba(255,255,255,0.4)" }}
         >
-          The ancient science of Jyotish — the cosmic map of your birth — reveals not just your destiny, 
-          but your power animal. At Betta Boss, we bridge the mystical and the aquatic. 
-          Each fish variety carries the energy of a zodiac sign. When you bring home your Rasi fish, 
-          you invite its cosmic force into your space.
+          The ancient science of Jyotish — the cosmic map of your birth — reveals your power animal.
+          At Rasi Horn, we bridge the mystical and the aquatic. Each guardian carries the energy
+          of a zodiac sign, inviting cosmic sovereignty into your sanctuary.
         </p>
 
-        {/* Three pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* 2. THE VEDIC MONOLITHS (Pillars) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5 border border-white/5 shadow-2xl overflow-hidden">
           {[
             {
               icon: "✦",
-              title: "Cosmic Match",
-              desc: "Each fish is aligned to a zodiac sign through centuries of Vedic tradition.",
-              delay: "reveal-delay-2",
+              title: "Cosmic Alignment",
+              desc: "Every guardian is mapped to a zodiac sign through centuries of Vedic tradition and energetic matching.",
             },
             {
               icon: "♔",
-              title: "Royal Selection",
-              desc: "Not a store. A gallery. Every Boss is hand-selected for its quality and energy.",
-              delay: "reveal-delay-3",
+              title: "Royal Curation",
+              desc: "We do not operate a store; we curate a gallery. Every Boss is hand-selected for its aura and pedigree.",
             },
             {
               icon: "◈",
-              title: "Reserved for You",
-              desc: "Once you pay, your Boss is held for 24 hours. It waits only for its rightful owner.",
-              delay: "reveal-delay-4",
+              title: "Destined Bond",
+              desc: "Once the offering is made, your Boss is held in absolute sovereignty for 24 hours, waiting only for you.",
             },
-          ]?.map((pillar) => (
+          ].map((pillar, i) => (
             <div
-              key={pillar?.title}
-              className={`step-card p-8 text-center reveal ${pillar?.delay}`}
+              key={pillar.title}
+              className={`bg-[#05070a] p-12 group relative overflow-hidden hover:bg-white/[0.01] transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+              style={{ transitionDelay: isVisible ? `${(i + 4) * 150}ms` : "0ms" }}
             >
-              <div
-                className="text-3xl mb-4"
-                style={{ color: "#C9A84C" }}
-              >
-                {pillar?.icon}
+              {/* Shimmer Effect */}
+              <div className="absolute inset-0 bg-gradient-to-br from-[#BF953F]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+
+              <div className="relative z-10">
+                <div className="text-4xl mb-8 group-hover:scale-110 transition-transform duration-500" style={{ color: "#BF953F" }}>
+                  {pillar.icon}
+                </div>
+                <h3 className="text-xs font-black uppercase tracking-[0.4em] mb-4 text-white">
+                  {pillar.title}
+                </h3>
+                <p className="text-sm leading-loose text-white/30 group-hover:text-white/60 transition-colors">
+                  {pillar.desc}
+                </p>
               </div>
-              <h3
-                className="font-fraunces font-semibold text-lg mb-3"
-                style={{ color: "#FFFFFF" }}
-              >
-                {pillar?.title}
-              </h3>
-              <p className="text-sm leading-relaxed" style={{ color: "rgba(245,245,245,0.5)" }}>
-                {pillar?.desc}
-              </p>
+
+              {/* Decorative Corner */}
+              <div className="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-[#BF953F]/20 group-hover:border-[#BF953F]/60 transition-colors" />
             </div>
           ))}
         </div>

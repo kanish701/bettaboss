@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import headerlogo from "../../public/img/logo-removebg-preview.png";
+import headerlogo from "../../public/img/Betta Boss Logo PNG.png";
 
 const navLinks = [
   { href: "/homepage", label: "Heritage" },
-  { href: "/betta-fish", label: "The Vault" },
   { href: "/zodiac-fish", label: "Zodiac Oracle" },
+  { href: "/about", label: "About" },
 ];
 
 export default function Header() {
@@ -17,145 +17,123 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Handle scroll detection
+  // Handle scroll effect
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll when menu is open to prevent UI clashing
+  // Prevent scrolling when mobile menu is open
   useEffect(() => {
-    if (menuOpen) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "unset";
+    document.body.style.overflow = menuOpen ? "hidden" : "unset";
   }, [menuOpen]);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-[500] transition-all duration-500 ${
-        // Fixed background: Using solid #05070a on scroll/open to hide overlapping page text
+      className={`fixed top-0 left-0 right-0 z-[500] transition-all duration-500 ease-in-out ${
         scrolled || menuOpen
-          ? "py-4 bg-[#05070a] border-b border-[#BF953F]/20 shadow-2xl"
-          : "py-6 md:py-8 bg-transparent"
+          ? "py-3 bg-[#05070a]/80 backdrop-blur-md border-b border-white/5"
+          : "py-6 bg-transparent"
       }`}
     >
-      <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between">
         
-        {/* 1. BRAND IDENTITY */}
-        <Link href="/homepage" className="group flex items-center gap-4 relative z-[510]">
-          <div className="relative w-9 h-9 md:w-11 md:h-11 border border-[#BF953F]/30 p-1 rounded-full group-hover:border-[#BF953F] transition-all duration-700">
+        {/* ── LOGO ── */}
+        <Link
+          href="/homepage"
+          className="relative z-[510] flex items-center group"
+          onClick={() => setMenuOpen(false)}
+        >
+          <div className="relative w-19 h-19 md:w-20 md:h-20 transition-transform duration-500 group-hover:scale-105">
             <Image
               src={headerlogo}
               alt="Betta Boss Logo"
               fill
-              className="object-contain p-1.5 grayscale group-hover:grayscale-0 transition-all duration-700"
+              className="object-contain"
               priority
             />
           </div>
-          <div className="flex flex-col border-l border-white/10 pl-4">
-            <span className="text-base md:text-xl font-black tracking-[0.2em] text-white uppercase leading-none">
-              BETTA<span className="font-light text-white/70">BOSS</span>
-            </span>
-            <span className="text-[7px] tracking-[0.8em] uppercase text-[#BF953F] font-bold opacity-60 mt-1">
-              Est. 2026
-            </span>
-          </div>
         </Link>
 
-        {/* 2. DESKTOP NAVIGATION */}
-        <nav className="hidden lg:flex items-center bg-white/[0.03] border border-white/5 rounded-full px-8 py-2 backdrop-blur-md">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`relative px-6 py-2 text-[10px] uppercase tracking-[0.4em] font-bold transition-all duration-500 group ${
-                pathname === link.href ? "text-[#BF953F]" : "text-white/40 hover:text-white"
-              }`}
-            >
-              {link.label}
-              {pathname === link.href && (
-                <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#BF953F] rotate-45 shadow-[0_0_10px_#BF953F]" />
-              )}
-            </Link>
-          ))}
+        {/* ── DESKTOP NAV ── */}
+        <nav className="hidden lg:flex items-center gap-2 bg-white/[0.03] border border-white/10 rounded-full p-1.5 backdrop-blur-lg">
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`px-6 py-2 rounded-full text-[11px] uppercase tracking-[0.2em] font-bold transition-all duration-300 ${
+                  isActive 
+                    ? "bg-[#BF953F] text-black" 
+                    : "text-white/60 hover:text-white hover:bg-white/5"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* 3. MOBILE TRIGGER & ACTIONS */}
-        <div className="flex items-center gap-6 relative z-[510]">
-          <Link 
-            href="/contact" 
-            className="hidden sm:block text-[9px] uppercase tracking-[0.4em] font-black text-[#BF953F] border-b border-[#BF953F]/20 hover:border-[#BF953F] transition-all pb-0.5"
+        {/* ── CTA + HAMBURGER ── */}
+        <div className="flex items-center gap-6 z-[510]">
+          <a
+            href="https://wa.me/919087612000"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:block text-[10px] font-bold uppercase tracking-widest text-[#BF953F] border border-[#BF953F]/30 px-5 py-2.5 rounded-full hover:bg-[#BF953F] hover:text-black transition-all duration-300"
           >
             Inquire
-          </Link>
+          </a>
 
-          {/* ASYMMETRICAL LUXURY TRIGGER */}
+          {/* Hamburger Icon */}
           <button
-            className="lg:hidden flex flex-col items-end gap-[6px] group p-2 outline-none"
+            className="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 group"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle Menu"
           >
-            <div className={`h-[1.5px] bg-[#BF953F] transition-all duration-500 ${
-              menuOpen ? "w-7 rotate-45 translate-y-[4px]" : "w-7"
-            }`} />
-            <div className={`h-[1.5px] bg-[#BF953F] transition-all duration-500 ${
-              menuOpen ? "w-7 -rotate-45 -translate-y-[3.5px]" : "w-4"
-            }`} />
+            <span className={`h-0.5 bg-[#BF953F] transition-all duration-300 ${menuOpen ? "w-6 rotate-45 translate-y-2" : "w-6"}`} />
+            <span className={`h-0.5 bg-[#BF953F] transition-all duration-300 ${menuOpen ? "opacity-0" : "w-4 self-end group-hover:w-6"}`} />
+            <span className={`h-0.5 bg-[#BF953F] transition-all duration-300 ${menuOpen ? "w-6 -rotate-45 -translate-y-2" : "w-6"}`} />
           </button>
         </div>
       </div>
 
-      {/* 4. MOBILE OVERLAY */}
-      <div 
-        className={`fixed inset-0 z-[400] transition-all duration-[800ms] ease-[cubic-bezier(0.7,0,0.3,1)] ${
-          menuOpen ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"
+      {/* ── MOBILE MENU OVERLAY ── */}
+      <div
+        className={`fixed inset-0 bg-[#05070a] z-[450] flex flex-col items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+          menuOpen ? "translate-y-0" : "-translate-y-full"
         }`}
       >
-        {/* Layered Backdrop */}
-        <div className="absolute inset-0 bg-[#05070a]">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(191,149,63,0.06)_0%,_transparent_70%)]" />
-          {/* Architectural Lines */}
-          <div className="absolute inset-0 flex justify-around opacity-[0.03] pointer-events-none">
-            <div className="w-px h-full bg-white" />
-            <div className="w-px h-full bg-white" />
-            <div className="w-px h-full bg-white" />
-          </div>
-        </div>
-
-        <div className="relative h-full flex flex-col items-center justify-center px-8">
-          <nav className="flex flex-col items-center gap-8">
-            {navLinks.map((link, i) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                style={{ transitionDelay: `${i * 100}ms` }}
-                className={`group flex flex-col items-center transition-all duration-700 ${
-                  menuOpen ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
-                }`}
-              >
-                <span className={`text-4xl font-black italic tracking-tighter uppercase transition-colors duration-500 ${
-                  pathname === link.href ? "text-[#BF953F]" : "text-white/10 group-hover:text-white"
-                }`}>
-                  {link.label}
-                </span>
-                <div className={`h-px bg-[#BF953F] transition-all duration-700 ${
-                  pathname === link.href ? "w-16 mt-2" : "w-0 group-hover:w-8 mt-1"
-                }`} />
-              </Link>
-            ))}
-          </nav>
-
-          <div className={`mt-16 transition-all duration-1000 delay-500 ${menuOpen ? "opacity-100" : "opacity-0"}`}>
-            <Link 
-              href="/zodiac-fish"
+        {/* Subtle Background Texture */}
+        <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(circle_at_center,#BF953F_0%,transparent_70%)]" />
+        
+        <nav className="flex flex-col items-center gap-8">
+          {navLinks.map((link, i) => (
+            <Link
+              key={link.href}
+              href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="px-10 py-4 bg-[#BF953F] text-black text-[10px] font-black uppercase tracking-[0.4em]"
+              className={`text-4xl md:text-6xl font-black uppercase tracking-tighter transition-all duration-500 ${
+                menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+              } ${pathname === link.href ? "text-[#BF953F]" : "text-white hover:text-[#BF953F]"}`}
+              style={{ transitionDelay: `${i * 100}ms` }}
             >
-              Invoke Oracle
+              {link.label}
             </Link>
-          </div>
-        </div>
+          ))}
+          
+          <a
+            href="https://wa.me/919087612000"
+            className={`mt-10 px-10 py-4 border-2 border-[#BF953F] text-[#BF953F] font-bold uppercase tracking-widest hover:bg-[#BF953F] hover:text-black transition-all duration-500 ${
+                menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+            }`}
+            style={{ transitionDelay: "400ms" }}
+          >
+            Inquire Now
+          </a>
+        </nav>
       </div>
     </header>
   );

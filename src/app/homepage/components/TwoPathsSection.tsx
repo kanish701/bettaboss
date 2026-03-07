@@ -27,172 +27,116 @@ export default function TwoPathsSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-28 px-6"
-      style={{ background: "#0a0a0a" }}>
-      
-      <div className="max-w-6xl mx-auto">
+      className="relative py-32 px-6 overflow-hidden"
+      style={{ background: "#05070a" }} // Slightly darker for more depth
+    >
+      {/* Background Ambient Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#BF953F]/5 blur-[120px] rounded-full pointer-events-none" />
+
+      <div className="max-w-4xl mx-auto relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
           <div className="reveal flex items-center justify-center gap-4 mb-6">
-            <div className="gold-divider w-10" />
-            <span
-              className="text-xs uppercase tracking-[0.3em] font-semibold"
-              style={{ color: "rgba(201,168,76,0.7)" }}>
-              
-              Choose Your Path
+            <div className="h-px w-8 bg-gradient-to-r from-transparent via-[#BF953F] to-transparent" />
+            <span className="text-[10px] uppercase tracking-[0.5em] font-bold text-[#BF953F]/70">
+              The Sacred Path
             </span>
-            <div className="gold-divider w-10" />
+            <div className="h-px w-8 bg-gradient-to-r from-transparent via-[#BF953F] to-transparent" />
           </div>
           <h2
-            className="font-fraunces font-bold leading-tight reveal reveal-delay-1"
-            style={{ fontSize: "clamp(2rem, 4.5vw, 3.2rem)", color: "#FFFFFF" }}>
-            
-            Two Ways to Find Your Boss
+            className="font-serif font-black italic reveal reveal-delay-1"
+            style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)", color: "#FFFFFF", letterSpacing: "-0.02em" }}
+          >
+            Find Your <span className="text-[#BF953F]">Guardian</span>
           </h2>
+          <p className="reveal reveal-delay-2 mt-4 text-white/40 text-sm tracking-widest uppercase">
+            "Your Fish. Your Rasi. Your Boss."
+          </p>
         </div>
 
-        {/* Two cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Betta Fish card */}
+        {/* Single Focused Zodiac Card */}
+        <div
+          className="relative overflow-hidden rounded-3xl group reveal reveal-delay-3 shadow-[0_30px_100px_-20px_rgba(0,0,0,0.8)]"
+          style={{
+            background: "linear-gradient(145deg, #0a0c10 0%, #05070a 100%)",
+            border: "1px solid rgba(191,149,63,0.2)",
+            transition: "all 0.6s cubic-bezier(0.16, 1, 0.3, 1)"
+          }}
+        >
+          {/* Premium badge */}
           <div
-            className="relative overflow-hidden rounded-2xl group reveal reveal-delay-2 cursor-pointer"
+            className="absolute top-6 left-6 z-20 px-4 py-1.5 rounded-full text-[9px] font-black uppercase tracking-[0.3em] shadow-xl"
             style={{
-              background: "linear-gradient(145deg, #0f1535 0%, #0a0d22 100%)",
-              border: "1px solid rgba(201,168,76,0.2)",
-              transition: "all 0.4s ease"
-            }}>
-            
-            {/* Image */}
-            <div className="relative h-64 overflow-hidden">
-              <AppImage
-                src="https://images.unsplash.com/photo-1589640545728-e06516bc07cb"
-                alt="Beautiful golden betta fish with flowing fins in dark water"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                style={{ filter: "saturate(1.2) brightness(0.75)" }} />
-              
-              <div
-                className="absolute inset-0"
-                style={{
-                  background: "linear-gradient(to bottom, transparent 30%, #0f1535 100%)"
-                }} />
-              
-              <div
-                className="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider"
-                style={{ background: "rgba(201,168,76,0.2)", border: "1px solid rgba(201,168,76,0.4)", color: "#C9A84C" }}>
-                
-                ₹499 Fixed
-              </div>
-            </div>
-            {/* Content */}
-            <div className="p-8">
-              <h3 className="font-fraunces text-2xl font-semibold text-white mb-3">
-                Betta Fish Collection
-              </h3>
-              <p className="text-sm leading-relaxed mb-6" style={{ color: "rgba(245,245,245,0.55)" }}>
-                Six legendary varieties. Each with a zodiac personality. Browse the gallery, 
-                find your match, and claim your Boss at a fixed price of ₹499.
-              </p>
-              <div className="flex flex-wrap gap-2 mb-6">
-                {["Veiltail", "Crowntail", "Halfmoon", "Double Tail", "Plakat", "Elephant Ear"]?.map((v) =>
-                <span
-                  key={v}
-                  className="text-xs px-3 py-1 rounded-full"
-                  style={{
-                    background: "rgba(201,168,76,0.08)",
-                    border: "1px solid rgba(201,168,76,0.2)",
-                    color: "rgba(201,168,76,0.8)"
-                  }}>
-                  
-                    {v}
-                  </span>
-                )}
-              </div>
-              <Link href="/betta-fish">
-                <button className="btn-purchase w-full">
-                  Explore Betta Fish — ₹499
-                </button>
-              </Link>
-            </div>
+              background: "linear-gradient(135deg, #FBF5E9, #BF953F)",
+              color: "#05070a"
+            }}
+          >
+            Vedic Premium
           </div>
 
-          {/* Zodiac Fish card */}
-          <div
-            className="relative overflow-hidden rounded-2xl group reveal reveal-delay-3 cursor-pointer"
-            style={{
-              background: "linear-gradient(145deg, #110d1a 0%, #0a0a14 100%)",
-              border: "1px solid rgba(232,119,34,0.25)",
-              transition: "all 0.4s ease"
-            }}>
-            
-            {/* Premium badge */}
-            <div
-              className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider"
-              style={{
-                background: "linear-gradient(135deg, #C9A84C, #E87722)",
-                color: "#0a0a0a"
-              }}>
-              
-              Premium
-            </div>
-            {/* Image */}
-            <div className="relative h-64 overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-5 items-center">
+            {/* Image Column */}
+            <div className="relative h-[350px] md:h-[550px] md:col-span-2 overflow-hidden">
               <AppImage
                 src="https://img.rocket.new/generatedImages/rocket_gen_img_1ec5d6869-1764916296070.png"
-                alt="Mystical constellation zodiac wheel with golden stars on dark background"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                style={{ filter: "saturate(0.8) brightness(0.6)" }} />
-              
-              <div
-                className="absolute inset-0"
-                style={{
-                  background: "linear-gradient(to bottom, transparent 30%, #110d1a 100%)"
-                }} />
-              
-              <div
-                className="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider"
-                style={{ background: "rgba(232,119,34,0.2)", border: "1px solid rgba(232,119,34,0.4)", color: "#E87722" }}>
-                
-                ₹1499 Fixed
-              </div>
+                alt="Mystical constellation zodiac wheel"
+                className="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110"
+                style={{ filter: "saturate(0.5) brightness(0.7)" }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0a0c10] hidden md:block" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0c10] via-transparent to-transparent md:hidden" />
             </div>
-            {/* Content */}
-            <div className="p-8">
-              <h3 className="font-fraunces text-2xl font-semibold text-white mb-3">
-                Zodiac Fish — Your Rasi Speaks
-              </h3>
-              <p className="text-sm leading-relaxed mb-6" style={{ color: "rgba(245,245,245,0.55)" }}>
-                Enter your date of birth. Let the cosmos reveal your power fish. 
-                A personalized zodiac match, premium selection, reserved just for you.
-              </p>
-              <div
-                className="flex items-center gap-3 p-4 rounded-xl mb-6"
-                style={{ background: "rgba(232,119,34,0.08)", border: "1px solid rgba(232,119,34,0.15)" }}>
-                
-                <span className="text-2xl">☿</span>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#E87722" }}>
-                    Cosmic Personalisation
-                  </p>
-                  <p className="text-xs mt-0.5" style={{ color: "rgba(245,245,245,0.5)" }}>
-                    Your birth date reveals your destined fish variety
-                  </p>
+
+            {/* Content Column */}
+            <div className="p-10 md:p-14 md:col-span-3 space-y-8">
+              <div>
+                <h3 className="text-4xl font-serif italic font-bold text-white mb-4 tracking-tighter">
+                  The Zodiac Oracle
+                </h3>
+                <p className="text-base leading-relaxed text-white/50 font-sans italic">
+                  Align your aquatic sanctuary with the stars. By analyzing your birth alignment, 
+                  we reveal the specific Betta variety and sacred flora destined to amplify your energy.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <FeatureItem icon="✦" title="Cosmic Personality" desc="Your Rasi determines your fish's dominance." />
+                <FeatureItem icon="✦" title="Sacred Flora" desc="Matched plants to balance your Rasi energy." />
+              </div>
+
+              <div className="pt-6 flex flex-col sm:flex-row items-center gap-6">
+                <Link href="/zodiac-fish" className="w-full sm:w-auto flex-1">
+                  <button
+                    className="w-full py-5 rounded-sm font-black text-[10px] uppercase tracking-[0.4em] transition-all duration-500 shadow-[0_10px_30px_-10px_rgba(191,149,63,0.3)] hover:shadow-[0_15px_40px_-10px_rgba(191,149,63,0.5)] active:scale-95"
+                    style={{
+                      background: "linear-gradient(135deg, #FBF5E9 0%, #BF953F 100%)",
+                      color: "#05070a"
+                    }}
+                  >
+                    Invoke The Oracle — ₹1499
+                  </button>
+                </Link>
+                <div className="text-center sm:text-right">
+                    <p className="text-[10px] uppercase tracking-widest text-white/20">Fixed Value</p>
+                    <p className="text-xl font-bold text-white tracking-tighter">₹1,499</p>
                 </div>
               </div>
-              <Link href="/zodiac-fish">
-                <button
-                  className="w-full py-3.5 rounded-xl font-semibold text-sm uppercase tracking-widest transition-all duration-300"
-                  style={{
-                    background: "linear-gradient(135deg, #E87722 0%, #C9A84C 100%)",
-                    color: "#0a0a0a"
-                  }}>
-                  
-                  Discover My Zodiac Fish — ₹1499
-                </button>
-              </Link>
             </div>
           </div>
         </div>
       </div>
-    </section>);
+    </section>
+  );
+}
 
+function FeatureItem({ icon, title, desc }: { icon: string; title: string; desc: string }) {
+  return (
+    <div className="flex gap-4 group/item">
+      <span className="text-[#BF953F] text-lg transition-transform group-hover/item:rotate-90 duration-500">{icon}</span>
+      <div>
+        <h4 className="text-xs font-bold uppercase tracking-widest text-[#BF953F] mb-1">{title}</h4>
+        <p className="text-xs text-white/30">{desc}</p>
+      </div>
+    </div>
+  );
 }
